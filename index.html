@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Events | Luxury Event Planning</title>
+    <meta name="description" content="Premium event planning for weddings, corporate events, and luxury celebrations. Creating unforgettable moments with flawless execution.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+           ============================================ */
+        :root {
+            /* Luxury Color Palette */
+            --color-champagne: #F5E6D3;
+            --color-champagne-light: #FAF3EC;
+            --color-gold: #C9A962;
+            --color-gold-light: #D4BC7E;
+            --color-black: #0D0D0D;
+            --color-charcoal: #1A1A1A;
+            --color-white: #FFFFFF;
+            --color-cream: #FDFBF7;
+            --color-gray: #6B6B6B;
+            --color-gray-light: #E8E8E8;
+            
+            /* Typography */
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            /* Spacing */
+            --section-padding: 120px;
+            --container-max: 1400px;
+            --container-narrow: 1000px;
+            
+            /* Transitions */
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-slow: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            color: var(--color-charcoal);
+            background-color: var(--color-cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .container-narrow {
+            max-width: var(--container-narrow);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            letter-spacing: -0.02em;
+        }
+        
+        h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            letter-spacing: -0.01em;
+        }
+        
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+        
+        h4 {
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+        
+        p {
+            font-size: 1rem;
+            color: var(--color-gray);
+        }
+        
+        .section-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-description {
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 40px;
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        
+        .btn-primary {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--color-black);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-white);
+            border: 1px solid var(--color-white);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+        }
+        
+        .btn-dark {
+            background-color: var(--color-black);
+            color: var(--color-white);
+        }
+        
+        .btn-dark:hover {
+            background-color: var(--color-gold);
+        }
+        
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: var(--transition-smooth);
+        }
+        
+        .navbar.scrolled {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+        }
+        
+        .navbar.scrolled .nav-logo,
+        .navbar.scrolled .nav-link {
+            color: var(--color-black);
+        }
+        
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--color-white);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: var(--transition-smooth);
+        }
+        
+        .nav-logo span {
+            color: var(--color-gold);
+        }
+        
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+            list-style: none;
+        }
+        
+        .nav-link {
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-white);
+            text-decoration: none;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--color-gold);
+            transition: var(--transition-smooth);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: var(--color-gold);
+        }
+        
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .nav-toggle span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background-color: var(--color-white);
+            transition: var(--transition-smooth);
+        }
+        
+        .navbar.scrolled .nav-toggle span {
+            background-color: var(--color-black);
+        }
+        
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.3) 0%,
+                rgba(0, 0, 0, 0.5) 100%
+            );
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--color-white);
+            padding: 0 20px;
+            max-width: 900px;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1.2s ease forwards;
+        }
+        
+        .hero-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            margin-bottom: 2rem;
+            color: var(--color-champagne);
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title em {
+            font-style: italic;
+            color: var(--color-gold-light);
+        }
+        
+        .hero-description {
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: var(--color-champagne);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.5s forwards;
+        }
+        
+        .scroll-indicator span {
+            display: block;
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--color-gold), transparent);
+            margin: 0 auto 10px;
+            animation: scrollPulse 2s ease infinite;
+        }
+        
+        .scroll-indicator p {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-champagne);
+        }
+        
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+        .about {
+            padding: var(--section-padding) 0;
+            background-color: var(--color-cream);
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .about-content {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+        
+        .about-content.animate {
+            animation: fadeInLeft 1s ease forwards;
+        }
+        
+        .about-text {
+            font-size: 1.125rem;
+            line-height: 2;
+            color: var(--color-gray);
+            margin-bottom: 2rem;
+        }
+        
+        .about-stats {
+            display: flex;
+            gap: 50px;
+            margin-top: 3rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--color-gold);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-gray);
+            margin-top: 0.5rem;
+        }
+        
+        .about-image {
+            position: relative;
+            opacity: 0;
+            transform: translateX(40px);
+        }
+        
+        .about-image.animate {
+            animation: fadeInRight 1s ease 0.3s forwards;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+        }
+        
+        .about-image-frame {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: -30px;
+            bottom: -30px;
+            border: 1px solid var(--color-gold);
+            z-index: -1;
+        }
+        
+        /* ============================================
+           SERVICES SECTION
+           ============================================ */
+        .services {
+            padding: var(--section-padding) 0;
+            background-color: var(--color-white);
+        }
+        
+        .services-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .service-card {
+            position: relative;
+            padding: 50px 35px;
+            background-color: var(--color-cream);
+            border: 1px solid transparent;
+            transition: var(--transition-smooth);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        
+        .service-card.animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .service-card:nth-child(1).animate { animation-delay: 0.1s; }
+        .service-card:nth-child(2).animate { animation-delay: 0.2s; }
+        .service-card:nth-child(3).animate { animation-delay: 0.3s; }
+        .service-card:nth-child(4).animate { animation-delay: 0.4s; }
+        
+        .service-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .service-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--color-gold);
+            stroke-width: 1;
+            fill: none;
+        }
+        
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color-black);
+        }
+        
+        .service-description {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--color-gray);
+        }
+        
+        /* ============================================
+           PORTFOLIO SECTION
+           ============================================ */
+        .portfolio {
+            padding: var(--section-padding) 0;
+            background-color: var(--color-charcoal);
+            color: var(--color-white);
+        }
+        
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .portfolio-header .section-subtitle {
+            color: var(--color-gold);
+        }
+        
+        .portfolio-header .section-title {
+            color: var(--color-white);
+        }
+        
+        .portfolio-header .section-description {
+            color: var(--color-champagne);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        
+        .portfolio-item.animate {
+            animation: fadeInScale 0.8s ease forwards;
+        }
+        
+        .portfolio-item:nth-child(1).animate { animation-delay: 0.1s; }
+        .portfolio-item:nth-child(2).animate { animation-delay: 0.2s; }
+        .portfolio-item:nth-child(3).animate { animation-delay: 0.3s; }
+        .portfolio-item:nth-child(4).animate { animation-delay: 0.4s; }
+        .portfolio-item:nth-child(5).animate { animation-delay: 0.5s; }
+        .portfolio-item:nth-child(6).animate { animation-delay: 0.6s; }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to top,
+                rgba(0, 0, 0, 0.8) 0%,
+                rgba(0, 0, 0, 0) 60%
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-gold);
+            margin-bottom: 8px;
+        }
+        
+        .portfolio-title {
+            font-size: 1.5rem;
+            color: var(--color-white);
+        }
+        
+        /* ============================================
+           TESTIMONIALS SECTION
+           ============================================ */
+        .testimonials {
+            padding: var(--section-padding) 0;
+            background-color: var(--color-cream);
+        }
+        
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--color-white);
+            padding: 50px 40px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        
+        .testimonial-card.animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .testimonial-card:nth-child(1).animate { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(2).animate { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(3).animate { animation-delay: 0.3s; }
+        
+        .testimonial-quote {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            color: var(--color-gold);
+            line-height: 1;
+            opacity: 0.3;
+            position: absolute;
+            top: 30px;
+            left: 30px;
+        }
+        
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--color-gray);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--color-gold);
+        }
+        
+        .testimonial-info h4 {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--color-black);
+            margin-bottom: 4px;
+        }
+        
+        .testimonial-info p {
+            font-size: 0.85rem;
+            color: var(--color-gold);
+        }
+        
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta {
+            padding: 150px 0;
+            background: linear-gradient(
+                rgba(0, 0, 0, 0.7),
+                rgba(0, 0, 0, 0.7)
+            ), url('portfolio-2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+            color: var(--color-white);
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        
+        .cta-content.animate {
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        .cta-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-description {
+            font-size: 1.25rem;
+            color: var(--color-champagne);
+            margin-bottom: 3rem;
+        }
+        
+        /* ============================================
+           CONTACT SECTION
+           ============================================ */
+        .contact {
+            padding: var(--section-padding) 0;
+            background-color: var(--color-white);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+        }
+        
+        .contact-info {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+        
+        .contact-info.animate {
+            animation: fadeInLeft 1s ease forwards;
+        }
+        
+        .contact-info h2 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info > p {
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-champagne-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--color-gold);
+            stroke-width: 1.5;
+            fill: none;
+        }
+        
+        .contact-text h4 {
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-gray);
+            margin-bottom: 5px;
+        }
+        
+        .contact-text p, .contact-text a {
+            font-size: 1.1rem;
+            color: var(--color-black);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+        
+        .contact-text a:hover {
+            color: var(--color-gold);
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background-color: #25D366;
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        .whatsapp-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        
+        .contact-form {
+            background-color: var(--color-cream);
+            padding: 50px;
+            opacity: 0;
+            transform: translateX(40px);
+        }
+        
+        .contact-form.animate {
+            animation: fadeInRight 1s ease 0.3s forwards;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-gray);
+            margin-bottom: 10px;
+        }
+        
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 16px 20px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: var(--color-black);
+            background-color: var(--color-white);
+            border: 1px solid var(--color-gray-light);
+            transition: var(--transition-smooth);
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-submit {
+            width: 100%;
+            padding: 20px;
+            background-color: var(--color-gold);
+            color: var(--color-white);
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        
+        .form-submit:hover {
+            background-color: var(--color-black);
+        }
+        
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            padding: 60px 0 30px;
+            background-color: var(--color-black);
+            color: var(--color-white);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--color-white);
+        }
+        
+        .footer-logo span {
+            color: var(--color-gold);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+        
+        .social-link:hover {
+            background-color: var(--color-gold);
+            border-color: var(--color-gold);
+        }
+        
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--color-white);
+        }
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+        }
+        
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .footer-links a {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+        
+        .footer-links a:hover {
+            color: var(--color-gold);
+        }
+        
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.6); opacity: 0.5; }
+        }
+        
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 1200px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            :root {
+                --section-padding: 80px;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .about-image img {
+                height: 400px;
+            }
+            
+            .about-image-frame {
+                display: none;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .footer-content,
+            .footer-bottom {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container,
+            .container-narrow {
+                padding: 0 25px;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: 100vh;
+                background-color: var(--color-white);
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                transition: var(--transition-smooth);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-link {
+                color: var(--color-black);
+                font-size: 1rem;
+            }
+            
+            .nav-toggle {
+                display: flex;
+                z-index: 1001;
+            }
+            
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+                background-color: var(--color-black);
+            }
+            
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+                background-color: var(--color-black);
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .contact-form {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .testimonial-card {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         NAVIGATION
+         ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="navbar-inner">
+                <a href="#" class="nav-logo">John Events<span>.</span></a>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <p class="hero-subtitle">Luxury Event Planning</p>
+            <h1 class="hero-title">Creating Moments <em>That Last Forever</em></h1>
+            <p class="hero-description">We transform your vision into extraordinary experiences. From intimate gatherings to grand celebrations, every detail is crafted with precision and elegance.</p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">Book Consultation</a>
+                <a href="#portfolio" class="btn btn-outline">View Our Work</a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span></span>
+            <p>Scroll</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT SECTION
+         ============================================ -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <p class="section-subtitle">About Us</p>
+                    <h2 class="section-title">A Legacy of Excellence in Event Planning</h2>
+                    <p class="about-text">
+                        For over a decade, John Events Events has been at the forefront of luxury event planning, curating unforgettable experiences for the world's most discerning clients. Our approach combines artistic vision with meticulous attention to detail, ensuring every event is a masterpiece of elegance and sophistication.
+                    </p>
+                    <p class="about-text">
+                        From the initial consultation to the final farewell, our dedicated team works tirelessly to bring your dreams to life. We believe that true luxury lies in the details—the perfectly placed flower, the ambient lighting, the seamless flow of the evening.
+                    </p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Events Planned</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="portfolio-1.jpg" alt="Luxury wedding event">
+                    <div class="about-image-frame"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SERVICES SECTION
+         ============================================ -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="services-header">
+                <p class="section-subtitle">Our Services</p>
+                <h2 class="section-title">Curated Experiences for Every Occasion</h2>
+                <p class="section-description">From intimate celebrations to grand galas, we offer comprehensive event planning services tailored to your unique vision.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 60 60">
+                            <path d="M30 10 L40 25 L55 25 L45 37 L50 52 L30 42 L10 52 L15 37 L5 25 L20 25 Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Weddings</h3>
+                    <p class="service-description">From intimate ceremonies to grand celebrations, we create wedding experiences that reflect your unique love story with elegance and romance.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 60 60">
+                            <rect x="10" y="15" width="40" height="30" rx="2"/>
+                            <path d="M10 25 L50 25"/>
+                            <path d="M25 25 L25 45"/>
+                            <path d="M35 25 L35 45"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Corporate Events</h3>
+                    <p class="service-description">Elevate your brand with sophisticated corporate gatherings, product launches, and executive retreats that leave lasting impressions.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 60 60">
+                            <circle cx="30" cy="20" r="10"/>
+                            <path d="M15 50 C15 35 45 35 45 50"/>
+                            <path d="M20 30 L25 35"/>
+                            <path d="M40 30 L35 35"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Private Celebrations</h3>
+                    <p class="service-description">Milestone birthdays, anniversaries, and intimate gatherings designed with personal touches and unforgettable ambiance.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 60 60">
+                            <path d="M30 5 L35 20 L50 20 L38 30 L43 45 L30 35 L17 45 L22 30 L10 20 L25 20 Z"/>
+                            <circle cx="30" cy="50" r="5"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Luxury Experiences</h3>
+                    <p class="service-description">Exclusive destination events, VIP experiences, and bespoke celebrations that redefine the meaning of luxury.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PORTFOLIO SECTION
+         ============================================ -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="portfolio-header">
+                <p class="section-subtitle">Our Portfolio</p>
+                <h2 class="section-title">Moments We've Crafted</h2>
+                <p class="section-description">A curated selection of our most memorable events, each telling a unique story of love, celebration, and elegance.</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="portfolio-1.jpg" alt="Romantic wedding reception">
+                    <div class="portfolio-overlay">
+                        <p class="portfolio-category">Wedding</p>
+                        <h3 class="portfolio-title">The Sterling Wedding</h3>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="portfolio-2.jpg" alt="Corporate gala dinner">
+                    <div class="portfolio-overlay">
+                        <p class="portfolio-category">Corporate</p>
+                        <h3 class="portfolio-title">Annual CEO Summit</h3>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="portfolio-3.jpg" alt="Private celebration">
+                    <div class="portfolio-overlay">
+                        <p class="portfolio-category">Private Event</p>
+                        <h3 class="portfolio-title">Sunset Soirée</h3>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="portfolio-4.jpg" alt="Luxury birthday celebration">
+                    <div class="portfolio-overlay">
+                        <p class="portfolio-category">Celebration</p>
+                        <h3 class="portfolio-title">Garden of Dreams</h3>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="portfolio-5.jpg" alt="Destination wedding">
+                    <div class="portfolio-overlay">
+                        <p class="portfolio-category">Destination</p>
+                        <h3 class="portfolio-title">Amalfi Coast Vows</h3>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="portfolio-6.jpg" alt="New Year's Eve gala">
+                    <div class="portfolio-overlay">
+                        <p class="portfolio-category">Gala</p>
+                        <h3 class="portfolio-title">Midnight Elegance</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TESTIMONIALS SECTION
+         ============================================ -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="testimonials-header">
+                <p class="section-subtitle">Testimonials</p>
+                <h2 class="section-title">Words From Our Clients</h2>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <span class="testimonial-quote">"</span>
+                    <p class="testimonial-text">John Events Events transformed our wedding into a fairytale. Every detail was perfection—from the floral arrangements to the candlelit dinner. Our guests are still talking about it months later.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="Alexandra Chen" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Alexandra Chen</h4>
+                            <p>Wedding Client</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <span class="testimonial-quote">"</span>
+                    <p class="testimonial-text">The professionalism and creativity of the John Events team exceeded all expectations. Our corporate gala was executed flawlessly, impressing our most important stakeholders.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" alt="James Morrison" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>James Morrison</h4>
+                            <p>CEO, Morrison Group</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <span class="testimonial-quote">"</span>
+                    <p class="testimonial-text">For my 50th birthday, I wanted something extraordinary. John Events delivered beyond my wildest dreams. The attention to detail and personal touches made it truly unforgettable.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face" alt="Victoria Ashford" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Victoria Ashford</h4>
+                            <p>Private Client</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CTA SECTION
+         ============================================ -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Create Something Extraordinary?</h2>
+                <p class="cta-description">Let's bring your vision to life. Schedule a complimentary consultation and discover how we can make your next event unforgettable.</p>
+                <a href="#contact" class="btn btn-primary">Schedule Your Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT SECTION
+         ============================================ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p class="section-subtitle">Get In Touch</p>
+                    <h2 class="section-title">Let's Start Planning</h2>
+                    <p>We would love to hear about your upcoming event. Reach out to schedule a consultation or inquire about our services.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <a href="mailto:hello@lumiereevents.com">hello@johnevents.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Phone</h4>
+                                <a href="tel:+2348119590327">+234 8119590327</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Location</h4>
+                                <p>123  Lekki,<br>Lagos Nigeria</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/12345678900" class="whatsapp-btn" target="_blank">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                        </svg>
+                        Chat on WhatsApp
+                    </a>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 (234) 567-8900">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="eventType">Event Type</label>
+                            <select id="eventType" name="eventType" class="form-input">
+                                <option value="">Select event type</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="corporate">Corporate Event</option>
+                                <option value="private">Private Celebration</option>
+                                <option value="luxury">Luxury Experience</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="message">Your Message</label>
+                            <textarea id="message" name="message" class="form-textarea" placeholder="Tell us about your vision..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="form-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">John Events<span>.</span></div>
+                
+                <div class="footer-social">
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Pinterest">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 12c0-2.76 2.24-5 5-5s5 2.24 5 5-2.24 5-5 5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 John Events Events. All rights reserved.</p>
+                
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile navigation toggle
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.about-content, .about-image, .service-card, .portfolio-item, .testimonial-card, .cta-content, .contact-info, .contact-form').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            e.target.reset();
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
